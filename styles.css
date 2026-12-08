@@ -121,6 +121,12 @@ figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap
 .method-examples { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(1.2rem, 3vw, 3rem); align-items: center; }
 .method-figure { background: var(--paper); border: 1px solid var(--rule); }
 .method-figure figcaption { border-top: 1px solid var(--rule); }
+.mill-workcell-image { aspect-ratio: 1514 / 858; overflow: hidden; }
+/* Frame the diagram within the supplied proceedings page. */
+.mill-workcell-image img {
+  width: calc(100% * 1840 / 1514);
+  transform: translate(-11.7935%, -53.0029%);
+}
 .method-example-copy { display: grid; gap: 1.25rem; }
 .method-example-copy h4 { margin: 0 0 .35rem; font-size: clamp(1.15rem, 1.75vw, 1.6rem); line-height: 1.15; }
 .method-example-copy a { display: inline-block; margin-top: .45rem; font-size: .94rem; font-weight: 650; }
