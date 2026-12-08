@@ -118,6 +118,13 @@ figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap
 .method-row { display: grid; grid-template-columns: .86fr .94fr 1.64fr; gap: clamp(1rem, 3vw, 3.5rem); align-items: baseline; padding-block: 1.35rem; border-bottom: 1px solid var(--rule); }
 .choices > h3, .method-row h3, .case h3, .research-copy h3, .studio-steps h3 { font-size: clamp(1.35rem, 2.2vw, 2.15rem); letter-spacing: -.04em; line-height: 1.12; }
 .method-material { color: var(--muted); font-weight: 700; }
+.method-examples { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(1.2rem, 3vw, 3rem); align-items: center; }
+.method-figure { background: var(--paper); border: 1px solid var(--rule); }
+.method-figure figcaption { border-top: 1px solid var(--rule); }
+.method-example-copy { display: grid; gap: 1.25rem; }
+.method-example-copy h4 { margin: 0 0 .35rem; font-size: clamp(1.15rem, 1.75vw, 1.6rem); line-height: 1.15; }
+.method-example-copy a { display: inline-block; margin-top: .45rem; font-size: .94rem; font-weight: 650; }
+.method-examples a:hover { color: var(--rust); }
 .section-question { font-size: clamp(1.15rem, 2vw, 1.6rem); font-weight: 700; margin-top: 1.65rem; }
 
 .case-grid { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
@@ -206,6 +213,7 @@ figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap
   .cover-figure img { aspect-ratio: 4 / 3; object-position: center 56%; }
   .chapter-label { font-size: .8rem; }
   .method-row { grid-template-columns: 1fr; gap: .35rem; }
+  .method-examples { grid-template-columns: 1fr; margin-top: .8rem; }
   .case-grid { grid-template-columns: 1fr; }
   .path-figures, .path-steps, .research-reveal dl { grid-template-columns: 1fr; }
   .path-figure img { height: auto; max-height: 16rem; }
