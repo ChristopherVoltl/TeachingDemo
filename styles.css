@@ -82,11 +82,19 @@ figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap
 .decision { color: var(--light); background: var(--dark); border-color: var(--dark-rule); }
 .decision .chapter-label { color: var(--accent); border-color: var(--dark-rule); }
 .decision .chapter-intro > p { color: #dedfd3; }
-.decision-grid { display: grid; grid-template-columns: .92fr 1fr; gap: clamp(1.4rem, 4vw, 4rem); align-items: start; }
+.decision-grid { display: grid; grid-template-columns: .92fr 1fr; gap: clamp(1rem, 2.4vw, 2rem); }
 .brief-panel { padding: clamp(1.2rem, 2.8vw, 2.6rem); border-left: .25rem solid var(--accent); background: #30332a; }
 .brief-panel .eyebrow { color: var(--accent); }
 .brief-panel h3 { font-size: clamp(1.45rem, 2.65vw, 2.5rem); line-height: 1.05; letter-spacing: -.04em; margin-block: .8rem 1rem; }
 .activity-prompt { margin-top: 1rem; font-weight: 700; }
+.live-poll { display: grid; grid-template-columns: minmax(0, 1fr) clamp(6.5rem, 13vw, 11rem); align-items: center; gap: clamp(.75rem, 2vw, 1.5rem); padding: clamp(1rem, 2.3vw, 2rem); border: 1px solid var(--dark-rule); }
+.live-poll h3 { font-size: clamp(1.35rem, 2.2vw, 2.15rem); line-height: 1.12; letter-spacing: -.04em; }
+.live-poll-copy > p { margin-top: .55rem; color: #dedfd3; }
+.live-poll-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem 1.15rem; margin-top: .95rem; }
+.live-poll-actions a { font-weight: 700; }
+.live-poll-actions .button:focus-visible { outline-color: var(--accent); }
+.live-poll img { background: white; }
+.choices { margin-top: clamp(1.25rem, 3vw, 2.5rem); }
 .choices details { border-bottom: 1px solid var(--dark-rule); }
 .choices details:first-child { border-top: 1px solid var(--dark-rule); }
 .choices summary { display: grid; grid-template-columns: 2rem 1fr 1rem; align-items: center; gap: clamp(.7rem, 1.6vw, 1.4rem); padding: 1.1rem .25rem; min-height: 4.2rem; cursor: pointer; font-weight: 700; font-size: clamp(1rem, 1.65vw, 1.35rem); list-style: none; }
@@ -207,12 +215,16 @@ figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap
   :root { scroll-behavior: auto; }
 }
 
+@media (max-width: 24rem) {
+  .live-poll { grid-template-columns: minmax(0, 1fr) 5.5rem; }
+}
+
 @media print {
   :root { --paper: white; --ink: black; --accent: #ddd; --rule: #aaa; }
   .site-header, .skip-link, .cover-actions, .exit-prompt .button, .site-footer { display: none; }
   .cover, .chapter { padding-block: 1.5rem; }
   .chapter, .research-test { background: white; color: black; }
-  .decision .chapter-label, .decision .chapter-intro > p, .choices summary, .choices details p, .choice-key, .research-reveal summary, .research-reveal dd { color: black; }
+  .decision .chapter-label, .decision .chapter-intro > p, .choices summary, .choices details p, .choice-key, .research-reveal summary, .research-reveal dd, .live-poll-copy > p { color: black; }
   .brief-panel { background: white; }
   .brief-panel .eyebrow { color: black; }
   .chapter h2 { font-size: 2.55rem; }
