@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f1e8">
+  <meta name="description" content="A 20-minute architecture teaching demonstration about designing for robotic fabrication and construction.">
+  <title>Beyond the Toolpath | Architecture Teaching Demo</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="presentation.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to presentation</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#cover" aria-label="Beyond the Toolpath, cover">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Beyond the Toolpath</span>
+      </a>
+      <nav class="deck-nav" aria-label="Chapters">
+        <a href="#decision">Decision</a>
+        <a href="#methods">Methods</a>
+        <a href="#precedents">Precedents</a>
+        <a href="#research">Research</a>
+        <a href="#studio">Studio</a>
+      </nav>
+      <button type="button" class="present-button" id="present" title="Open fullscreen presentation" hidden>
+        <span class="fullscreen-icon" aria-hidden="true"></span><span id="present-label">Present</span>
+      </button>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="cover frame" id="cover" aria-labelledby="cover-title">
+      <div class="cover-copy">
+        <p class="eyebrow cover-kicker"><span aria-hidden="true"></span> Architecture teaching demo</p>
+        <h1 id="cover-title">Beyond the<br>toolpath<span class="title-period">.</span></h1>
+        <p class="cover-deck">Robotic fabrication and the decisions architects make before the machine moves.</p>
+        <div class="cover-actions">
+          <a href="#decision" class="button">Begin the demo</a>
+          <span class="cover-time">20 minutes</span>
+        </div>
+      </div>
+      <figure class="cover-figure">
+        <img src="assets/robotic-clay-cover.jpg" width="1120" height="1400" alt="Illustrative robotic arm depositing horizontal clay beads along a curved wall prototype" fetchpriority="high">
+        <figcaption>Robotic clay extrusion <span>AI illustration</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="chapter decision" id="decision" aria-labelledby="decision-title">
+      <div class="frame">
+        <p class="eyebrow chapter-label">Opening decision <span>00–04 min</span></p>
+        <div class="chapter-intro">
+          <h2 id="decision-title">How would you make a curved screen?</h2>
+          <p>Robotic fabrication moves decisions about material, joints, and assembly into the design model. The architect can test those decisions while the geometry can still change.</p>
+        </div>
+        <div class="decision-grid">
+          <div class="brief-panel">
+            <p class="eyebrow">Design brief</p>
+            <h3>A lobby screen with openings that vary along its curve.</h3>
+            <p>Every part must fit through a standard doorway. Installation has one day.</p>
+            <p class="activity-prompt">Choose the process you would test first. What could change your mind?</p>
+          </div>
+          <div class="choices" aria-label="Fabrication options">
+            <details name="screen-process">
+              <summary><span class="choice-key" aria-hidden="true">A</span><span>Print masonry modules</span><span class="details-icon" aria-hidden="true"></span></summary>
+              <p>Test whether a module can print without slumping, stay within handling weight, and fit the joint after curing.</p>
+            </details>
+            <details name="screen-process">
+              <summary><span class="choice-key" aria-hidden="true">B</span><span>Mill and assemble timber ribs</span><span class="details-icon" aria-hidden="true"></span></summary>
+              <p>Test the tool’s access to the joinery, then dry-fit adjacent ribs to see how small errors accumulate along the curve.</p>
+            </details>
+            <details name="screen-process">
+              <summary><span class="choice-key" aria-hidden="true">C</span><span>Cast panels in fabricated molds</span><span class="details-icon" aria-hidden="true"></span></summary>
+              <p>Test how many shapes one mold can produce and whether each panel can release, travel, and be installed in sequence.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter methods" id="methods" aria-labelledby="methods-title">
+      <div class="frame">
+        <p class="eyebrow chapter-label">Materials and methods <span>04–08 min</span></p>
+        <div class="chapter-intro">
+          <h2 id="methods-title">The method changes the detail.</h2>
+          <p>Follow the material from the tool to the connection. Ask what the process can make and what the building still needs.</p>
+        </div>
+        <div class="method-table">
+          <article class="method-row">
+            <h3>Extrude</h3>
+            <p class="method-material">Clay, cementitious mixes, thermoplastics</p>
+            <p>Design for bead size, unsupported spans, and the way layers bond. Plan where modules join and how reinforcement or anchors fit.</p>
+          </article>
+          <article class="method-row">
+            <h3>Mill</h3>
+            <p class="method-material">Timber panels and blocks</p>
+            <p>Design joints around tool diameter, approach angle, and how the stock is held. Check which faces can be cut in one setup.</p>
+          </article>
+          <article class="method-row">
+            <h3>Assemble</h3>
+            <p class="method-material">Timber members, brick, steel parts</p>
+            <p>Give the gripper access and establish an assembly sequence. Detail the connection so parts can align as tolerances accumulate.</p>
+          </article>
+          <article class="method-row">
+            <h3>Print or weld steel</h3>
+            <p class="method-material">Metal wire, steel reinforcement</p>
+            <p>Wire arc deposition builds a steel element. Robotically bent and welded reinforcement can shape a concrete assembly. Each route calls for different inspection and finishing.</p>
+          </article>
+        </div>
+        <p class="section-question">Which constraint would you put into the model first?</p>
+      </div>
+    </section>
+
+    <section class="chapter precedents" id="precedents" aria-labelledby="precedents-title">
+      <div class="frame">
+        <p class="eyebrow chapter-label">Built precedents <span>08–12 min</span></p>
+        <div class="chapter-intro">
+          <h2 id="precedents-title">What did the robot actually do?</h2>
+          <p>Compare four built applications by the task each team automated and the architectural decision it created.</p>
+        </div>
+        <div class="case-grid">
+          <article class="case">
+            <p class="eyebrow case-material">Concrete and steel</p>
+            <h3>DFAB House</h3>
+            <p>The robot formed and welded a steel mesh that served as reinforcement and formwork for a curved concrete wall.</p>
+            <p class="case-question">Where should the wall geometry and reinforcement be designed together?</p>
+            <a href="https://dfabhouse.ch/mesh_mould/" target="_blank" rel="noopener">DFAB House project documentation</a>
+          </article>
+          <article class="case">
+            <p class="eyebrow case-material">Timber</p>
+            <h3>BUGA Wood Pavilion</h3>
+            <p>Robots assembled and milled the hollow timber segments of a shell. Their joints connected the individual modules on site.</p>
+            <p class="case-question">What does the joint need to do for the robot and for the installer?</p>
+            <a href="https://www.icd.uni-stuttgart.de/projects/buga-wood-pavilion-2019/" target="_blank" rel="noopener">University of Stuttgart project and video</a>
+          </article>
+          <article class="case">
+            <p class="eyebrow case-material">Stainless steel</p>
+            <h3>MX3D Bridge</h3>
+            <p>The team used robotic wire arc additive manufacturing to fabricate a pedestrian bridge from stainless steel.</p>
+            <p class="case-question">What evidence would you ask for before approving the printed structure?</p>
+            <a href="https://mx3d.com/case/mx3d-bridge/" target="_blank" rel="noopener">MX3D project documentation</a>
+          </article>
+          <article class="case">
+            <p class="eyebrow case-material">Cementitious wall system</p>
+            <h3>Wolf Ranch</h3>
+            <p>ICON printed walls for a housing development. The homes also used standing-seam metal roofs.</p>
+            <p class="case-question">How would you detail the interface between the printed wall and the roof?</p>
+            <a href="https://www.iconbuild.com/projects/wolf-ranch" target="_blank" rel="noopener">ICON project documentation</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter research" id="research" aria-labelledby="research-title">
+      <div class="frame">
+        <p class="eyebrow chapter-label">Research and workflow <span>12–16 min</span></p>
+        <div class="chapter-intro">
+          <h2 id="research-title">When the print changed the path.</h2>
+          <p>In my dissertation, I designed a column with cells of different sizes. Printing it showed where the robot needed more clearance and where a fresh joint needed time to set.</p>
+        </div>
+        <div class="research-grid research-prototype">
+          <figure class="research-figure prototype-figure">
+            <div class="prototype-photos">
+              <img src="assets/research/column-overall.jpg" width="254" height="445" loading="lazy" alt="Full-height photograph of the printed thermoplastic column, showing a twisted lattice with bands of larger and smaller cells">
+              <img src="assets/research/column-detail.jpg" width="360" height="443" loading="lazy" alt="Close-up of the prototype where larger triangular spans meet a much finer network of joints">
+            </div>
+            <figcaption>Fabricated thermoplastic column <span>Christopher E. Voltl, dissertation, Chapter 4</span></figcaption>
+          </figure>
+          <div class="research-copy">
+            <h3>Designing the prototype</h3>
+            <p>Three spiral guide curves control where the lattice gets finer around a tapering central void. An octree subdivides cubes where the design calls for more detail. Each retained cube supplies the edges for a tetrahedral lattice.</p>
+            <dl class="prototype-specs">
+              <div><dt>Design height</dt><dd>1.21 m</dd></div>
+              <div><dt>Cell-size range</dt><dd>8–64 mm</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="research-toolpath">
+          <div class="research-copy path-intro">
+            <h3>Designing the toolpath</h3>
+            <p>I treated the lattice as a graph. Each junction became a node, and each member became an edge the robot could print.</p>
+          </div>
+          <div class="path-figures">
+            <figure class="research-figure path-figure">
+              <img src="assets/research/octree-to-lattice.png" width="1056" height="485" loading="lazy" alt="Design sequence from the hollow column boundary to a grid of mixed-size cubes, a tetrahedral module, and the assembled lattice wireframe">
+              <figcaption>Column boundary, graded cells, and lattice wireframe</figcaption>
+            </figure>
+            <figure class="research-figure path-figure">
+              <div class="chain-diagram">
+                <div class="chain-plot" role="img" aria-label="Simplified side view of two solid deposition chains connected by a dashed transfer. The transfer lifts above the lattice, travels across, then lowers to the next start.">
+                  <span class="chain-segment chain-start" aria-hidden="true"></span>
+                  <span class="chain-segment chain-next" aria-hidden="true"></span>
+                  <span class="chain-transfer" aria-hidden="true"></span>
+                </div>
+                <div class="chain-legend" aria-hidden="true">
+                  <span>Deposition</span><span>Transfer with extrusion off</span>
+                </div>
+              </div>
+              <figcaption>How the robot moves between chains <span>Teaching schematic</span></figcaption>
+            </figure>
+          </div>
+          <ol class="path-steps">
+            <li><strong>Sequence the supports</strong><span>Start from the lower geometry and use member direction and connectivity to decide what can be printed next. Defer horizontal spans until their supports are in place.</span></li>
+            <li><strong>Group continuous chains</strong><span>Print compatible vertical and inclined members in one run. Assign the nozzle orientation and extrusion commands along the chain.</span></li>
+            <li><strong>Plan the transfers</strong><span>Pause extrusion, lift clear of the lattice, travel to the next chain, and approach its start.</span></li>
+          </ol>
+        </div>
+
+        <div class="research-test">
+          <div class="research-copy">
+            <h3>What changed after testing?</h3>
+            <p>Some larger cells needed temporary hand support in the early layers. Already-printed members sometimes shifted from their modeled positions as the thermoplastic set.</p>
+            <p class="research-question">A member has shifted into the next move. What would you change before the robot approaches the next joint?</p>
+          </div>
+          <details class="research-reveal">
+            <summary><span>Reveal the toolpath revisions</span><span class="details-icon" aria-hidden="true"></span></summary>
+            <dl>
+              <div><dt>Higher lift</dt><dd>I increased the lift on horizontal paths before the next approach so the nozzle could clear displaced vertical or inclined members.</dd></div>
+              <div><dt>Short pullback</dt><dd>During downward-inclined deposition, a brief pullback gave the material time to cool and relieved tension on the supporting vertical member. The study observed less spring-back and droop.</dd></div>
+            </dl>
+          </details>
+        </div>
+        <p class="software-note">The dissertation documents these changes through fabrication observations. A follow-up could measure member deflection and joint fit. In studio, <a href="https://github.com/visose/robots" target="_blank" rel="noopener">Robots for Grasshopper</a> is one option for checking tool poses. If AI helps draft a script, check its output against the robot cell and a physical test.</p>
+      </div>
+    </section>
+
+    <section class="chapter studio" id="studio" aria-labelledby="studio-title">
+      <div class="frame">
+        <p class="eyebrow chapter-label">Course exercise <span>16–20 min</span></p>
+        <div class="chapter-intro">
+          <h2 id="studio-title">Design a joint. Prove it fits.</h2>
+          <p>Start with two adjoining modules from the screen. Each team chooses a fabrication method and tests one connection at full scale.</p>
+        </div>
+        <ol class="studio-steps">
+          <li><h3>Choose</h3><p>Pick a material and tool. Decide which fabrication constraint drives the joint geometry.</p></li>
+          <li><h3>Prototype</h3><p>Check reach and access in simulation. Make two pieces and record how they fit during assembly.</p></li>
+          <li><h3>Revise</h3><p>Change one dimension, tolerance, or operation. Show what improved and what the next test needs to answer.</p></li>
+        </ol>
+        <div class="exit-prompt">
+          <div>
+            <p class="eyebrow">Exit question</p>
+            <h3>Would you keep your original process? Name one constraint and the test that would settle it.</h3>
+          </div>
+          <a class="button button-dark" href="#decision">Return to the opening decision</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer frame">
+    <span>Beyond the Toolpath</span>
+    <a href="#cover">Back to cover</a>
+  </footer>
+</body>
+</html>
