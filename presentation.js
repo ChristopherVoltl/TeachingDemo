@@ -4,8 +4,14 @@ const chapterLinks = Array.from(header.querySelectorAll('a[href^="#"]'));
 const chapters = chapterLinks.map((link) => document.getElementById(link.hash.slice(1)));
 const presentButton = document.getElementById('present');
 const presentLabel = document.getElementById('present-label');
+const workflowPlayer = document.getElementById('screen-workflow-player');
 let activeIndex = -1;
 let animationFrame = 0;
+
+if (workflowPlayer && ['http:', 'https:'].includes(window.location.protocol)) {
+  workflowPlayer.src = workflowPlayer.dataset.src;
+  workflowPlayer.hidden = false;
+}
 
 function updateScrollState() {
   animationFrame = 0;
