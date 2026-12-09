@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#f3f1e8">
   <meta name="description" content="A 20-minute architecture teaching demonstration about designing for robotic fabrication and construction.">
   <title>Beyond the Toolpath | Architecture Teaching Demo</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="presentation.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=1c5c2b1a54">
+  <script src="presentation.js?v=9780f26fbe" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to presentation</a>
@@ -21,7 +21,7 @@
         <a href="#decision">Decision</a>
         <a href="#methods">Methods</a>
         <a href="#precedents">Precedents</a>
-        <a href="#research">Research</a>
+        <a href="#research">Joints</a>
         <a href="#studio">Studio</a>
       </nav>
       <button type="button" class="present-button" id="present" title="Open fullscreen presentation" hidden>
@@ -277,77 +277,97 @@
       </div>
     </section>
 
-    <section class="chapter research" id="research" aria-labelledby="research-title">
+    <section class="chapter joints" id="research" aria-labelledby="joints-title">
       <div class="frame">
-        <p class="eyebrow chapter-label">Research and workflow <span>12–16 min</span></p>
+        <p class="eyebrow chapter-label">Joint design and workflow <span>12–16 min</span></p>
         <div class="chapter-intro">
-          <h2 id="research-title">When the print changed the path.</h2>
-          <p>In my dissertation, I designed a column with cells of different sizes. Printing it showed where the robot needed more clearance and where a fresh joint needed time to set.</p>
+          <h2 id="joints-title">Start at the joint.</h2>
+          <p>Take two neighboring modules from the curved screen. Draw one connection in section and ask how it carries weight, fits together, and stays accessible during installation.</p>
         </div>
-        <div class="research-grid research-prototype">
-          <figure class="research-figure prototype-figure">
-            <div class="prototype-photos">
-              <img src="assets/research/column-overall.jpg" width="254" height="445" loading="lazy" alt="Full-height photograph of the printed thermoplastic column, showing a twisted lattice with bands of larger and smaller cells">
-              <img src="assets/research/column-detail.jpg" width="360" height="443" loading="lazy" alt="Close-up of the prototype where larger triangular spans meet a much finer network of joints">
-            </div>
-            <figcaption>Fabricated thermoplastic column <span>Christopher E. Voltl, dissertation, Chapter 4</span></figcaption>
-          </figure>
-          <div class="research-copy">
-            <h3>Designing the prototype</h3>
-            <p>Three spiral guide curves control where the lattice gets finer around a tapering central void. An octree subdivides cubes where the design calls for more detail. Each retained cube supplies the edges for a tetrahedral lattice.</p>
-            <dl class="prototype-specs">
-              <div><dt>Design height</dt><dd>1.21 m</dd></div>
-              <div><dt>Cell-size range</dt><dd>8–64 mm</dd></div>
+        <div class="joint-worked">
+          <div class="joint-worked-copy">
+            <h3>What to show in your section</h3>
+            <dl>
+              <div><dt>Support</dt><dd>Mark the face that carries the part’s weight and the feature that keeps it from shifting or tipping.</dd></div>
+              <div><dt>Fit</dt><dd>Dimension one critical clearance, such as the gap between a timber tab and its slot.</dd></div>
+              <div><dt>Access</dt><dd>Draw the insertion direction and the space the gripper, hand, or driver needs once the neighboring module is in place.</dd></div>
             </dl>
           </div>
+          <figure class="joint-section-figure">
+            <div class="joint-fit-sketch" role="img" aria-label="Exploded section of a timber rib sliding left into a rail. The rail slot is slightly taller than the rib tab, leaving clearance for insertion.">
+              <span class="joint-sketch-label">Rail with slot</span>
+              <span class="joint-sketch-label">Rib with tab</span>
+              <span class="joint-slot-profile"></span>
+              <span class="joint-insertion-arrow">←</span>
+              <span class="joint-tab-profile"></span>
+            </div>
+            <figcaption>Timber tab and slot <span>Exploded section</span></figcaption>
+          </figure>
         </div>
 
-        <div class="research-toolpath">
-          <div class="research-copy path-intro">
-            <h3>Designing the toolpath</h3>
-            <p>I treated the lattice as a graph. Each junction became a node, and each member became an edge the robot could print.</p>
-          </div>
-          <div class="path-figures">
-            <figure class="research-figure path-figure">
-              <img src="assets/research/octree-to-lattice.png" width="1056" height="485" loading="lazy" alt="Design sequence from the hollow column boundary to a grid of mixed-size cubes, a tetrahedral module, and the assembled lattice wireframe">
-              <figcaption>Column boundary, graded cells, and lattice wireframe</figcaption>
-            </figure>
-            <figure class="research-figure path-figure">
-              <div class="chain-diagram">
-                <div class="chain-plot" role="img" aria-label="Simplified side view of two solid deposition chains connected by a dashed transfer. The transfer lifts above the lattice, travels across, then lowers to the next start.">
-                  <span class="chain-segment chain-start" aria-hidden="true"></span>
-                  <span class="chain-segment chain-next" aria-hidden="true"></span>
-                  <span class="chain-transfer" aria-hidden="true"></span>
-                </div>
-                <div class="chain-legend" aria-hidden="true">
-                  <span>Deposition</span><span>Transfer with extrusion off</span>
-                </div>
-              </div>
-              <figcaption>How the robot moves between chains <span>Teaching schematic</span></figcaption>
-            </figure>
-          </div>
-          <ol class="path-steps">
-            <li><strong>Sequence the supports</strong><span>Start from the lower geometry and use member direction and connectivity to decide what can be printed next. Defer horizontal spans until their supports are in place.</span></li>
-            <li><strong>Group continuous chains</strong><span>Print compatible vertical and inclined members in one run. Assign the nozzle orientation and extrusion commands along the chain.</span></li>
-            <li><strong>Plan the transfers</strong><span>Pause extrusion, lift clear of the lattice, travel to the next chain, and approach its start.</span></li>
-          </ol>
-        </div>
-
-        <div class="research-test">
-          <div class="research-copy">
-            <h3>What changed after testing?</h3>
-            <p>Some larger cells needed temporary hand support in the early layers. Already-printed members sometimes shifted from their modeled positions as the thermoplastic set.</p>
-            <p class="research-question">A member has shifted into the next move. What would you change before the robot approaches the next joint?</p>
-          </div>
-          <details class="research-reveal">
-            <summary><span>Reveal the toolpath revisions</span><span class="details-icon" aria-hidden="true"></span></summary>
+        <section class="joint-options" aria-labelledby="joint-options-title">
+          <h3 id="joint-options-title">Choose a connection to test</h3>
+          <details>
+            <summary>
+              <span class="joint-process">Extrude</span>
+              <span>Printed tile or panel on a rail</span>
+              <span class="details-icon" aria-hidden="true"></span>
+            </summary>
             <dl>
-              <div><dt>Higher lift</dt><dd>I increased the lift on horizontal paths before the next approach so the nozzle could clear displaced vertical or inclined members.</dd></div>
-              <div><dt>Short pullback</dt><dd>During downward-inclined deposition, a brief pullback gave the material time to cool and relieved tension on the supporting vertical member. The study observed less spring-back and droop.</dd></div>
+              <div><dt>Draw</dt><dd>Show two printed edges meeting over a shared rail. Give each piece a seat for its weight and a clip that holds it against the rail.</dd></div>
+              <div><dt>Check</dt><dd>Measure the ceramic edge after firing or the PETG edge after cooling. Check the seam at the tightest part of the curve and leave room for the clip to release.</dd></div>
+              <div><dt>Test</dt><dd>Make two short edge samples. Measure the assembled seam and try removing one piece with its neighbor in place.</dd></div>
             </dl>
           </details>
-        </div>
-        <p class="software-note">The dissertation documents these changes through fabrication observations. A follow-up could measure member deflection and joint fit. In studio, <a href="https://github.com/visose/robots" target="_blank" rel="noopener">Robots for Grasshopper</a> is one option for checking tool poses. If AI helps draft a script, check its output against the robot cell and a physical test.</p>
+          <details open>
+            <summary>
+              <span class="joint-process">Mill timber</span>
+              <span>Rib tab into a slotted rail</span>
+              <span class="details-icon" aria-hidden="true"></span>
+            </summary>
+            <dl>
+              <div><dt>Draw</dt><dd>Seat the rib shoulder against the rail. Draw the tab, the matching slot, and a screw the installer can reach to lock the rib in place.</dd></div>
+              <div><dt>Check</dt><dd>Match the tab corners to the radius left by the cutter. Show the insertion angle and check that the driver clears the next rib.</dd></div>
+              <div><dt>Test</dt><dd>Cut two slots with different widths and use the same tab in both. Record which slot lets the shoulder seat fully and how much the rib moves before fastening.</dd></div>
+            </dl>
+          </details>
+          <details>
+            <summary>
+              <span class="joint-process">Assemble brick</span>
+              <span>Keyed joint between courses</span>
+              <span class="details-icon" aria-hidden="true"></span>
+            </summary>
+            <dl>
+              <div><dt>Draw</dt><dd>Show the flat faces that bear the weight and a raised key that fits into a recess in the next course. Turn the units to follow the screen curve.</dd></div>
+              <div><dt>Check</dt><dd>Set clearance around the key and show how the gripper lowers the unit, releases it, and withdraws.</dd></div>
+              <div><dt>Test</dt><dd>Dry-stack three short courses of mockup units. Record where a unit binds or rocks and measure how far the top course drifts from the intended curve.</dd></div>
+            </dl>
+          </details>
+          <details>
+            <summary>
+              <span class="joint-process">Print or weld steel</span>
+              <span>Bolted splice between welded frames</span>
+              <span class="details-icon" aria-hidden="true"></span>
+            </summary>
+            <dl>
+              <div><dt>Draw</dt><dd>Show how the mesh ends at each steel frame and how a splice plate joins the two frames at the seam.</dd></div>
+              <div><dt>Check</dt><dd>Allow room for the welding head in the shop and a wrench on site. Check hole alignment after welding, when the frame can distort.</dd></div>
+              <div><dt>Test</dt><dd>Fit two short frame samples and try installing and tightening the bolts. Record any hole offset and where the wrench hits an obstruction.</dd></div>
+            </dl>
+          </details>
+          <details>
+            <summary>
+              <span class="joint-process">Cast panels</span>
+              <span>Precast edge on an adjustable bracket</span>
+              <span class="details-icon" aria-hidden="true"></span>
+            </summary>
+            <dl>
+              <div><dt>Draw</dt><dd>Show each panel bearing on a pad and held by a bracket attached to a cast-in insert. Leave a seam between the panel edges.</dd></div>
+              <div><dt>Check</dt><dd>Show how the edge releases from its mold and which direction the bracket can adjust. Leave room to tighten it after placing the second panel.</dd></div>
+              <div><dt>Test</dt><dd>Make two edge mockups. Offset one insert to simulate fabrication variation, then check whether the bracket can still align both panels and hold the intended seam.</dd></div>
+            </dl>
+          </details>
+        </section>
       </div>
     </section>
 
@@ -356,12 +376,12 @@
         <p class="eyebrow chapter-label">Course exercise <span>16–20 min</span></p>
         <div class="chapter-intro">
           <h2 id="studio-title">Design a joint. Prove it fits.</h2>
-          <p>Start with two adjoining modules from the screen. Each team chooses a fabrication method and tests one connection at full scale.</p>
+          <p>Use the last four minutes to sketch one screen connection and plan its test. In studio, make a full-scale mockup of the joint using short pieces from two adjoining modules.</p>
         </div>
         <ol class="studio-steps">
-          <li><h3>Choose</h3><p>Pick a material and tool. Decide which fabrication constraint drives the joint geometry.</p></li>
-          <li><h3>Prototype</h3><p>Check reach and access in simulation. Make two pieces and record how they fit during assembly.</p></li>
-          <li><h3>Revise</h3><p>Change one dimension, tolerance, or operation. Show what improved and what the next test needs to answer.</p></li>
+          <li><h3>Sketch</h3><p>Draw a dimensioned section through both parts and their support. Mark the bearing surface, assembly direction, and tool access.</p></li>
+          <li><h3>Test</h3><p>Choose one dimension to vary, such as slot width or seam gap. Compare two versions in the intended assembly order and record what seats, moves, or binds.</p></li>
+          <li><h3>Revise</h3><p>Bring your section, both test results, and one revised dimension or assembly step. Explain which observation drove the change.</p></li>
         </ol>
         <div class="exit-prompt">
           <div>
