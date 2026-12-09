@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f3f1e8">
   <meta name="description" content="A 20-minute architecture teaching demonstration about designing for robotic fabrication and construction.">
   <title>Beyond the Toolpath | Architecture Teaching Demo</title>
-  <link rel="stylesheet" href="styles.css?v=1c5c2b1a54">
+  <link rel="stylesheet" href="styles.css?v=839a59027c">
   <script src="presentation.js?v=9780f26fbe" defer></script>
 </head>
 <body>
@@ -74,6 +74,11 @@
             <img src="assets/opening-poll-qr.png" width="444" height="444" alt="QR code for the fabrication poll" loading="lazy">
           </aside>
         </div>
+        <ol class="screen-sketches" role="list" aria-label="Curved screen design process">
+          <li><a href="assets/screen-sketch-curved-wall.png" target="_blank" rel="noopener"><img src="assets/screen-sketch-curved-wall.png" width="1162" height="690" loading="lazy" alt="Sketch 1. Outline the curved wall."></a></li>
+          <li><a href="assets/screen-sketch-panelize-wall.png" target="_blank" rel="noopener"><img src="assets/screen-sketch-panelize-wall.png" width="1162" height="690" loading="lazy" alt="Sketch 2. Divide the curved wall into panels with a red grid."></a></li>
+          <li><a href="assets/screen-sketch-isolate-panel.png" target="_blank" rel="noopener"><img src="assets/screen-sketch-isolate-panel.png" width="1162" height="690" loading="lazy" alt="Sketch 3. Highlight one panel and draw it separately."></a></li>
+        </ol>
         <section class="screen-workflow" aria-labelledby="screen-workflow-title">
           <div class="screen-workflow-copy">
             <h3 id="screen-workflow-title">From curved surface to panels</h3>
@@ -213,21 +218,31 @@
           <article class="method-row" id="print-or-weld-steel">
             <h3>Print or weld steel</h3>
             <p class="method-material">Metal wire, steel reinforcement</p>
-            <p>Wire arc deposition builds up a steel part. Robotic bending and welding can shape a steel mesh that serves as both formwork and reinforcement for concrete.</p>
+            <p>Wire arc additive manufacturing (WAAM) builds a steel part by depositing successive layers of metal. A robot can also bend and weld existing steel bars into a mesh for concrete.</p>
             <div class="method-examples">
               <figure class="method-figure">
-                <img src="https://gramaziokohler.arch.ethz.ch/data/ProjectImages/02_Web/M/219/170424_219_Prototype_Mesh_IF_NH_WM.jpg" width="800" height="534" loading="lazy" alt="The tracked In situ Fabricator beside a tall, doubly curved steel mesh prototype at ETH Zürich">
+                <img src="assets/tetmet-lattice-fabrication.jpg" width="640" height="480" loading="lazy" alt="Two views of TETMET robots working on rectangular lattices made from straight metal rods">
                 <figcaption>
-                  <span>In situ Fabricator and Mesh Mould prototype</span>
-                  <span>© NCCR Digital Fabrication, 2017</span>
+                  <span>Robotic fabrication of TETMET lattice prototypes</span>
+                  <a href="https://investinholland.com/news/tetmet-establishes-first-aslm-production-facility-in-the-netherlands/" target="_blank" rel="noopener">Netherlands Foreign Investment Agency</a>
                 </figcaption>
               </figure>
               <div class="method-example-copy">
                 <div>
+                  <h4>TETMET lattice panels</h4>
+                  <p>Adaptive Spatial Lattice Manufacturing (ASLM) uses a robot to position straight metal rods and laser-weld them at their intersections. TETMET proposes modular panels for curved interiors.</p>
+                  <a href="https://www.tetmet.net/aslm" target="_blank" rel="noopener">See the ASLM process</a>
+                </div>
+                <div>
                   <h4>Mesh Mould Metal</h4>
-                  <p>At ETH Zürich, Norman Hack led the Gramazio Kohler Research team that developed a robotic process to bend and weld 6 mm steel rebar. The resulting mesh holds the concrete during placement and stays in the wall as reinforcement.</p>
+                  <p>At ETH Zürich, Norman Hack led the Gramazio Kohler Research team that developed a robotic process to bend and weld steel rebar. At DFAB House, the mesh held fresh concrete and stayed embedded as reinforcement in the curved wall.</p>
                   <p class="activity-prompt">If you widen the mesh openings, how would you test whether the fresh concrete stays in place?</p>
                   <a href="https://gramaziokohler.arch.ethz.ch/web/e/forschung/316.html" target="_blank" rel="noopener">View the Mesh Mould Metal project</a>
+                </div>
+                <div>
+                  <h4>Takenaka Steel Connector</h4>
+                  <p>Takenaka and MX3D used robotic WAAM to make a branching stainless steel connector for timber framing. They tested a mortar-filled version to see how the core changed the shell’s resistance to buckling.</p>
+                  <a href="https://mx3d.com/case/takenaka-steel-connector/" target="_blank" rel="noopener">See the printed connector and tests</a>
                 </div>
               </div>
             </div>
@@ -289,82 +304,204 @@
             <h3>What to show in your section</h3>
             <dl>
               <div><dt>Support</dt><dd>Mark the face that carries the part’s weight and the feature that keeps it from shifting or tipping.</dd></div>
-              <div><dt>Fit</dt><dd>Dimension one critical clearance, such as the gap between a timber tab and its slot.</dd></div>
+              <div><dt>Fit</dt><dd>Dimension one critical clearance, such as the gap between a milled finger and its recess.</dd></div>
               <div><dt>Access</dt><dd>Draw the insertion direction and the space the gripper, hand, or driver needs once the neighboring module is in place.</dd></div>
             </dl>
           </div>
           <figure class="joint-section-figure">
-            <div class="joint-fit-sketch" role="img" aria-label="Exploded section of a timber rib sliding left into a rail. The rail slot is slightly taller than the rib tab, leaving clearance for insertion.">
-              <span class="joint-sketch-label">Rail with slot</span>
-              <span class="joint-sketch-label">Rib with tab</span>
-              <span class="joint-slot-profile"></span>
+            <div class="joint-fit-sketch" role="img" aria-label="Two timber cassette edges with alternating fingers and recesses. The arrow shows the edges coming together.">
+              <span class="joint-sketch-label">Cassette A</span>
+              <span class="joint-sketch-label">Cassette B</span>
+              <span class="joint-finger-edge-a"></span>
               <span class="joint-insertion-arrow">←</span>
-              <span class="joint-tab-profile"></span>
+              <span class="joint-finger-edge-b"></span>
             </div>
-            <figcaption>Timber tab and slot <span>Exploded section</span></figcaption>
+            <figcaption>Milled finger joint <span>Simplified plan before assembly</span></figcaption>
           </figure>
         </div>
 
         <section class="joint-options" aria-labelledby="joint-options-title">
           <h3 id="joint-options-title">Choose a connection to test</h3>
-          <details>
+          <details id="printed-clay-joint">
             <summary>
-              <span class="joint-process">Extrude</span>
-              <span>Printed tile or panel on a rail</span>
+              <span class="joint-process">Print clay</span>
+              <span>Interlock two ceramic pieces</span>
               <span class="details-icon" aria-hidden="true"></span>
             </summary>
+            <div class="joint-precedent">
+              <figure class="joint-section-figure">
+                <img src="assets/ceramic-house-cladding-mockup.jpg" width="2048" height="1498" loading="lazy" alt="Ceramic House façade mockup with orange printed bricks seated in metal cassettes above white glazed tiles">
+                <figcaption>Ceramic House cladding mockup <span>Studio RAP</span></figcaption>
+              </figure>
+              <div class="joint-precedent-copy">
+                <p>At the <strong>Mozz Ceramic Wall</strong>, deramic designed the stoneware bricks to interlock with their neighbors in three dimensions. The team adjusted the print paths and trimmed the mating faces by hand before firing. In <strong>Ceramic House</strong>, Studio RAP seated the printed upper-floor bricks in laser-cut stainless steel cassettes.</p>
+                <p class="joint-source-links">
+                  <a href="https://deramicdesign.com/pages/mozz-ceramic-wall" target="_blank" rel="noopener">Mozz brick geometry and assembly</a>
+                  <a href="https://studiorap.nl/Ceramic-House" target="_blank" rel="noopener">Ceramic House · Studio RAP</a>
+                </p>
+              </div>
+            </div>
             <dl>
-              <div><dt>Draw</dt><dd>Show two printed edges meeting over a shared rail. Give each piece a seat for its weight and a clip that holds it against the rail.</dd></div>
-              <div><dt>Check</dt><dd>Measure the ceramic edge after firing or the PETG edge after cooling. Check the seam at the tightest part of the curve and leave room for the clip to release.</dd></div>
-              <div><dt>Test</dt><dd>Make two short edge samples. Measure the assembled seam and try removing one piece with its neighbor in place.</dd></div>
+              <div><dt>Draw</dt><dd>Draw two pieces with complementary edges. Mark the bearing face, the feature that keeps the pieces aligned, and the direction the second piece moves into place.</dd></div>
+              <div><dt>Check</dt><dd>Measure the mating edges after firing. Check whether a high spot stops the pieces from seating or changes the visible seam.</dd></div>
+              <div><dt>Test</dt><dd>Make two pairs of short edge samples with different clearances. Dry-fit them and record the seam width and any rocking.</dd></div>
             </dl>
           </details>
-          <details open>
+          <details id="printed-petg-joint">
+            <summary>
+              <span class="joint-process">Print plastic</span>
+              <span>Splice two printed PETG shells</span>
+              <span class="details-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="joint-precedent">
+              <figure class="joint-section-figure">
+                <img src="assets/ghost-tectonics-petg-joint.jpg" width="892" height="503" loading="lazy" alt="Ghost Tectonics team assembling curved printed PETG shells, with exposed carbon-fibre reinforcement and fasteners at the joint">
+                <figcaption>Ghost Tectonics assembly <span>Kim et al., Fig. 19 · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></span></figcaption>
+              </figure>
+              <div class="joint-precedent-copy">
+                <p>In <strong>Ghost Tectonics</strong>, Roland Snooks and the RMIT Tectonic Formation Lab joined robot-printed PETG sections with an embedded carbon-fibre spine and an external plate over the seam. At full scale, aligning the curved shell, spine, and plate became a fit and assembly problem.</p>
+                <p class="joint-source-links">
+                  <a href="https://link.springer.com/article/10.1007/s44223-026-00119-5#Fig19" target="_blank" rel="noopener">Ghost Tectonics assembly detail · Figure 19</a>
+                </p>
+              </div>
+            </div>
+            <dl>
+              <div><dt>Draw</dt><dd>Sketch two printed edges and a separate splice plate across the seam. Mark where the plate bears on each piece and how you reach its fasteners.</dd></div>
+              <div><dt>Check</dt><dd>Check the fit against the cooled prints. Draw the assembly order and the space needed to position the plate once both pieces are in place.</dd></div>
+              <div><dt>Test</dt><dd>Dry-fit two seam samples with different clearances at the plate. Measure the gap and the step between the two printed faces.</dd></div>
+            </dl>
+          </details>
+          <details id="milled-timber-joint" open>
             <summary>
               <span class="joint-process">Mill timber</span>
-              <span>Rib tab into a slotted rail</span>
+              <span>Interlock two timber cassettes</span>
               <span class="details-icon" aria-hidden="true"></span>
             </summary>
+            <div class="joint-precedent">
+              <figure class="joint-section-figure">
+                <img src="assets/buga-wood-pavilion-robotic-milling.jpg" width="1600" height="900" loading="lazy" alt="An industrial robot positions a cutting tool above the stepped edge of a timber cassette">
+                <figcaption>Robotic machining of a timber cassette <span>BUGA Wood Pavilion</span></figcaption>
+              </figure>
+              <div class="joint-precedent-copy timber-precedents">
+                <div>
+                  <h4>BUGA Wood Pavilion, 2019</h4>
+                  <p>At a typical shell seam, robot-milled fingers interlock along the edges of two hollow timber cassettes. The fingers resist sliding along the seam. Removable bolts resist the cassettes pulling apart and allowed the shell to be dismantled and rebuilt.</p>
+                  <p class="joint-source-links">
+                    <a href="https://www.icd.uni-stuttgart.de/projects/buga-wood-pavilion-2019/" target="_blank" rel="noopener">BUGA Wood Pavilion · University of Stuttgart</a>
+                    <a href="https://mdpi-res.com/buildings/buildings-15-01857/article_deploy/html/images/buildings-15-01857-g004.png" target="_blank" rel="noopener">See the bolted shell joint · Figure 4, detail I</a>
+                  </p>
+                </div>
+                <div>
+                  <h4>Related Stuttgart projects</h4>
+                  <ul>
+                    <li>Thin plywood plates meet at glued finger joints. Screws join the finished cells. <a href="https://www.icd.uni-stuttgart.de/projects/icditke-research-pavilion-2011/" target="_blank" rel="noopener">ICD/ITKE Research Pavilion, 2011</a></li>
+                    <li>Robot-milled fingers join beech plywood plates. The joints stay visible from inside the shell. <a href="https://www.icd.uni-stuttgart.de/projects/landesgartenschau-exhibition-hall/" target="_blank" rel="noopener">Landesgartenschau Exhibition Hall, 2014</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
             <dl>
-              <div><dt>Draw</dt><dd>Seat the rib shoulder against the rail. Draw the tab, the matching slot, and a screw the installer can reach to lock the rib in place.</dd></div>
-              <div><dt>Check</dt><dd>Match the tab corners to the radius left by the cutter. Show the insertion angle and check that the driver clears the next rib.</dd></div>
-              <div><dt>Test</dt><dd>Cut two slots with different widths and use the same tab in both. Record which slot lets the shoulder seat fully and how much the rib moves before fastening.</dd></div>
+              <div><dt>Draw</dt><dd>Draw two cassette edges at the angle they meet. Show the fingers in plan, then cut a section through the bolt to show how it spans the seam.</dd></div>
+              <div><dt>Check</dt><dd>Dimension the clearance between a finger and its recess. Account for the cutter’s corner radius and show how the installer can reach the bolt after both panels are seated.</dd></div>
+              <div><dt>Test</dt><dd>Mill two pairs of short edge samples at the same angle. Change only the finger clearance. Dry-fit them, measure the seam gap, and check that you can insert and remove the bolt.</dd></div>
             </dl>
           </details>
-          <details>
+          <details id="assembled-brick-joint">
             <summary>
               <span class="joint-process">Assemble brick</span>
-              <span>Keyed joint between courses</span>
+              <span>Bond rotated bricks where they overlap</span>
               <span class="details-icon" aria-hidden="true"></span>
             </summary>
+            <div class="joint-precedent">
+              <figure class="joint-section-figure">
+                <img src="assets/rotated-brickwork.jpg" width="800" height="600" loading="lazy" alt="Sunlight casts deep shadows across staggered courses of rotated bricks">
+                <figcaption>Rotated brick courses <span>Facade detail</span></figcaption>
+              </figure>
+              <div class="joint-precedent-copy">
+                <p>For the <strong>Gantenbein Vineyard Facade</strong> (2006), Gramazio Kohler robotically placed standard bricks at different angles. Each rotation changed where a brick overlapped the course below. The team applied a two-part adhesive in four parallel lines to bond the courses and left the gaps between bricks in each course open for daylight.</p>
+                <p class="joint-source-links">
+                  <a href="https://gramaziokohler.arch.ethz.ch/web/e/forschung/52.html" target="_blank" rel="noopener">Gantenbein Vineyard Facade · Gramazio Kohler</a>
+                  <a href="https://vimeo.com/69252842" target="_blank" rel="noopener">Watch the fabrication film</a>
+                </p>
+                <figure class="joint-section-figure">
+                  <div class="brick-joint-sketch" role="img" aria-label="Plan of one rotated brick bridging the gap between two bricks in the course below. The darker areas mark the overlap available for bonding.">
+                    <div class="brick-plan">
+                      <span></span>
+                      <span></span>
+                      <span class="brick-upper"></span>
+                    </div>
+                    <p>Dark areas show where the courses overlap.</p>
+                  </div>
+                  <figcaption>Overlap at the bed joint <span>Simplified plan</span></figcaption>
+                </figure>
+              </div>
+            </div>
             <dl>
-              <div><dt>Draw</dt><dd>Show the flat faces that bear the weight and a raised key that fits into a recess in the next course. Turn the units to follow the screen curve.</dd></div>
-              <div><dt>Check</dt><dd>Set clearance around the key and show how the gripper lowers the unit, releases it, and withdraws.</dd></div>
-              <div><dt>Test</dt><dd>Dry-stack three short courses of mockup units. Record where a unit binds or rocks and measure how far the top course drifts from the intended curve.</dd></div>
+              <div><dt>Draw</dt><dd>Trace a rotated brick over the two below it. Shade the overlap in plan and draw a section through the horizontal joint to show where the adhesive goes.</dd></div>
+              <div><dt>Check</dt><dd>At the sharpest turn in your screen, check where the adhesive can stay within the overlap. Show how the gripper lowers the brick, releases it, and clears its neighbors.</dd></div>
+              <div><dt>Test</dt><dd>Dry-fit three bricks at two rotation angles. Keep the spacing of the lower bricks fixed. Compare the contact area on each lower brick and mark where an adhesive line would cross the gap.</dd></div>
             </dl>
           </details>
-          <details>
+          <details id="steel-joint">
             <summary>
               <span class="joint-process">Print or weld steel</span>
-              <span>Bolted splice between welded frames</span>
+              <span>Connect two welded lattice panels</span>
               <span class="details-icon" aria-hidden="true"></span>
             </summary>
+            <div class="joint-precedent">
+              <figure class="joint-section-figure">
+                <img src="assets/tetmet-lattice-mounting-plate.jpg" width="700" height="500" loading="lazy" alt="Welded metal rods meet at nodes above a flat mounting plate with round holes">
+                <figcaption>TETMET lattice specimen on a mounting plate <span><a href="https://www.3dnatives.com/en/tetmet-3dstartup-03122026/" target="_blank" rel="noopener">Photo by TETMET via 3Dnatives</a></span></figcaption>
+              </figure>
+              <div class="joint-precedent-copy">
+                <article>
+                  <h4>Mesh Mould wall, DFAB House</h4>
+                  <p>ETH Zürich’s robot welded short horizontal bars where they crossed continuous vertical bars. These welded intersections held the three-dimensional mesh in shape while it was filled with concrete. The electrodes had to reach both bars at each crossing.</p>
+                  <p class="joint-source-links">
+                    <a href="https://dfabhouse.ch/mesh_mould/" target="_blank" rel="noopener">See the built Mesh Mould wall</a>
+                    <a href="https://www.research-collection.ethz.ch/entities/publication/3f0a3b02-b826-49c4-b395-51a3b96acbca" target="_blank" rel="noopener">See the welding sequence · Figures 10–11</a>
+                  </p>
+                </article>
+                <article>
+                  <h4>TETMET modular lattice panels</h4>
+                  <p>TETMET proposes reconfigurable metal lattice panels for curved interiors. Its Adaptive Spatial Lattice Manufacturing (ASLM) process positions straight rods and laser-welds them at their intersections. The team shows plates and inserts for attaching the lattice to other parts.</p>
+                  <p class="joint-source-links">
+                    <a href="https://www.tetmet.net/aslm" target="_blank" rel="noopener">See TETMET’s fabrication process</a>
+                    <a href="https://cdfam.com/archive/nyc-2025/conformal-lattice-design-made-rachel-azulay-tetmet/" target="_blank" rel="noopener">Watch welding at 5:59 and attachment options at 7:26</a>
+                  </p>
+                </article>
+              </div>
+            </div>
             <dl>
-              <div><dt>Draw</dt><dd>Show how the mesh ends at each steel frame and how a splice plate joins the two frames at the seam.</dd></div>
-              <div><dt>Check</dt><dd>Allow room for the welding head in the shop and a wrench on site. Check hole alignment after welding, when the frame can distort.</dd></div>
-              <div><dt>Test</dt><dd>Fit two short frame samples and try installing and tightening the bolts. Record any hole offset and where the wrench hits an obstruction.</dd></div>
+              <div><dt>Draw</dt><dd>Sketch one welded rod intersection within a panel. Then draw a separate, removable splice across two panel edges and mark where each panel bears on its support.</dd></div>
+              <div><dt>Check</dt><dd>Show how the welding head reaches the rod intersection. At the panel seam, check that the fastener holes align and that a wrench can reach both bolts after placement.</dd></div>
+              <div><dt>Test</dt><dd>Mock up two panel edges in wire or card. Try the same splice at two angles along your screen. Measure the seam gap and record whether you can install and remove both fasteners.</dd></div>
             </dl>
           </details>
-          <details>
+          <details id="precast-panel-joint">
             <summary>
               <span class="joint-process">Cast panels</span>
-              <span>Precast edge on an adjustable bracket</span>
+              <span>Align two precast edges with bolted angles</span>
               <span class="details-icon" aria-hidden="true"></span>
             </summary>
+            <div class="joint-precedent">
+              <figure class="joint-section-figure">
+                <img src="assets/eggshell-pavilion-slab-formwork.jpg" width="1770" height="640" loading="lazy" alt="A robot prints the ribbed plastic mold for a concrete slab, with a close-up of its nozzle laying beads across the mold’s cap">
+                <figcaption>Robot printing the slab mold <span><a href="https://link.springer.com/article/10.1007/s41693-023-00090-x#Fig12" target="_blank" rel="noopener">Burger et al., Fig. 12</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></span></figcaption>
+              </figure>
+              <div class="joint-precedent-copy">
+                <h4>Eggshell Pavilion, 2022</h4>
+                <p>ETH Zürich printed thin plastic molds with a robot arm, cast four reinforced concrete floor segments, and removed the molds after curing. During assembly, the team bonded a steel angle to each side of a seam and bolted the two angles together to align the segments and keep the gap even. The columns supported the slabs.</p>
+                <p class="joint-source-links">
+                  <a href="https://link.springer.com/article/10.1007/s41693-023-00090-x/figures/2" target="_blank" rel="noopener">See the slab-to-slab joint · Figure 2</a>
+                  <a href="https://vimeo.com/752965274" target="_blank" rel="noopener">Watch mold printing, casting, and assembly</a>
+                </p>
+              </div>
+            </div>
             <dl>
-              <div><dt>Draw</dt><dd>Show each panel bearing on a pad and held by a bracket attached to a cast-in insert. Leave a seam between the panel edges.</dd></div>
-              <div><dt>Check</dt><dd>Show how the edge releases from its mold and which direction the bracket can adjust. Leave room to tighten it after placing the second panel.</dd></div>
-              <div><dt>Test</dt><dd>Make two edge mockups. Offset one insert to simulate fabrication variation, then check whether the bracket can still align both panels and hold the intended seam.</dd></div>
+              <div><dt>Draw</dt><dd>Adapt the detail to your curved screen. Section two cast edges and mark where each panel’s weight bears and where a bolted bracket keeps the seam aligned.</dd></div>
+              <div><dt>Check</dt><dd>Show how the printed mold comes off the cast edge. Mark any undercut, then check that a wrench can reach the fastener after the second panel is in place.</dd></div>
+              <div><dt>Test</dt><dd>Mock up two short cast edges. Offset one bracket to simulate fabrication variation. Compare the seam width and check whether the bolt still passes through both holes.</dd></div>
             </dl>
           </details>
         </section>
